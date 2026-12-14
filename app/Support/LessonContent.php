@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Support;
+
+use App\Enums\BlockType;
+use App\Models\LessonBlock;
+use App\Models\Quiz;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
+
+/** Mengubah blok lesson menjadi data aman untuk halaman siswa. */
+class LessonContent
+{
+    /**
+     * @param  callable(Quiz): ?array<string, mixed>  $quizSummary
+     * @return array<string, mixed>|null null jika blok tidak bisa ditampilkan
+     */
+    public static function present(LessonBlock $block, callable $quizSummary): ?array
+    {
+        $c = $block->content ?? [];
+
+        $data = match ($block->type) {
+            BlockType::Text => ['html' => self::sanitize((string) ($c['body'] ?? ''))],
+            BlockType::Image => self::fileUrl($c['path'] ?? null) ? [
+                'url' => self::fileUrl($c['path']),
+                'caption' => $c['caption'] ?? null,
+            ] : null,
+            BlockType::Video => self::embedUrl((string) ($c['url'] ?? '')) ? [
+                'embed_url' => self::embedUrl((string) $c['url']),
+                'caption' => $c['caption'] ?? null,
+            ] : null,
+            BlockType::Audio => self::fileUrl($c['path'] ?? null) ? [
+                'url' => self::fileUrl($c['path']),
+                'title' => $c['title'] ?? null,
+                'transcript' => $c['transcript'] ?? null,
+            ] : null,
+            BlockType::Pdf => self::pdfFilePath($c['path'] ?? null) ? [
+                'url' => route('learn.pdf', [$block->lesson_id, $block->id]),
+                'download_url' => route('learn.pdf', [$block->lesson_id, $block->id, 'download' => 1]),
+                'title' => self::pdfTitle($c),
+            ] : null,
+            BlockType::Quiz => ($quiz = Quiz::find($c['quiz_id'] ?? null)) && ($summary = $quizSummary($quiz))
+                ? ['quiz' => $summary]
+                : null,
+        };
+
+        return $data === null ? null : ['id' => $block->id, 'type' => $block->type->value, ...$data];
+    }
+
+    public static function sanitize(string $html): string
+    {
+        static $sanitizer = null;
+
+        $sanitizer ??= new HtmlSanitizer(
+            (new HtmlSanitizerConfig)
+                ->allowSafeElements()
+                ->allowLinkSchemes(['https', 'http', 'mailto'])
+                ->forceAttribute('a', 'target', '_blank')
+                ->forceAttribute('a', 'rel', 'noopener noreferrer')
+                ->withMaxInputLength(200_000)
+        );
+
+        return $sanitizer->sanitize($html);
+    }
+
+    /** @param  array<string, mixed>  $content */
+    public static function pdfTitle(array $content): string
+    {
+        if (filled($content['title'] ?? null)) {
+            return (string) $content['title'];
+        }
+
+        return pathinfo((string) ($content['original_name'] ?? $content['path'] ?? 'Materi'), PATHINFO_FILENAME);
+    }
+
+    /** Lokasi file PDF: disk privat (upload baru) atau disk publik (upload lama). */
+    public static function pdfFilePath(?string $path): ?string
+    {
+        if (blank($path) || str_contains($path, '..')) {
+            return null;
+        }
+
+        foreach (['local', 'public'] as $disk) {
+            if (Storage::disk($disk)->exists($path)) {
+                return Storage::disk($disk)->path($path);
+            }
+        }
+
+        return null;
+    }
+
+    public static function fileUrl(?string $path): ?string
+    {
+        return filled($path) ? Storage::disk('public')->url($path) : null;
+    }
+
+    /** Link YouTube / Bunny Stream → URL embed. Link lain ditolak (null). */
+    public static function embedUrl(string $url): ?string
+    {
+        $parts = parse_url(trim($url));
+        $host = strtolower($parts['host'] ?? '');
+        $path = $parts['path'] ?? '';
+        parse_str($parts['query'] ?? '', $query);
+
+        if (($parts['scheme'] ?? '') !== 'https') {
+            return null;
+        }
+
+        $youtubeId = match (true) {
+            in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com'], true) && $path === '/watch' => $query['v'] ?? null,
+            in_array($host, ['youtube.com', 'www.youtube.com'], true) && preg_match('#^/(embed|shorts|live)/([\w-]+)#', $path, $m) => $m[2],
+            $host === 'youtu.be' => ltrim($path, '/'),
+            default => null,
+        };
+
+        if ($youtubeId !== null) {
+            return preg_match('/^[\w-]{6,20}$/', (string) $youtubeId)
+                ? "https://www.youtube-nocookie.com/embed/{$youtubeId}?rel=0"
+                : null;
+        }
+
+        if (in_array($host, ['iframe.mediadelivery.net', 'player.mediadelivery.net'], true)
+            && preg_match('#^/(embed|play)/(\d+)/([\w-]+)#', $path, $m)) {
+            return "https://iframe.mediadelivery.net/embed/{$m[2]}/{$m[3]}";
+        }
+
+        return null;
+    }
+}

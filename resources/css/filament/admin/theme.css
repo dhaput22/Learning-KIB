@@ -1,0 +1,68 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ---------- KIB: animasi ringan (hanya transform & opacity) ---------- */
+@keyframes kib-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fi-section,
+.fi-ta,
+.fi-wi-stats-overview-stat {
+    animation: kib-fade-up 0.3s ease-out both;
+}
+.fi-wi-stats-overview-stat:nth-child(2) {
+    animation-delay: 0.06s;
+}
+.fi-wi-stats-overview-stat:nth-child(3) {
+    animation-delay: 0.12s;
+}
+.fi-wi-stats-overview-stat:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.fi-wi-stats-overview-stat {
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.15);
+}
+
+.fi-sidebar-item a {
+    transition: transform 0.15s ease;
+}
+.fi-sidebar-item a:hover {
+    transform: translateX(4px);
+}
+
+.fi-btn {
+    transition: transform 0.15s ease;
+}
+.fi-btn:active {
+    transform: scale(0.97);
+}
+
+.fi-simple-layout {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
