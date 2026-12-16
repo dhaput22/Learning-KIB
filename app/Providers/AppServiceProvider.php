@@ -5,6 +5,7 @@ namespace App\Providers;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -36,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
         );
+
+        // Kalau APP_URL memakai https, semua link/redirect ikut https (wajib untuk PWA & cookie aman).
+        URL::forceHttps(str_starts_with((string) config('app.url'), 'https://'));
 
         Password::defaults(fn (): ?Password => app()->isProduction()
             ? Password::min(12)

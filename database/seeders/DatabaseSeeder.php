@@ -13,7 +13,9 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Data awal untuk development. Semua akun memakai password: "password".
+     * Data awal.
+     * - Produksi: hanya level (aman dijalankan berulang). Akun admin dibuat dengan `php artisan kib:create-admin`.
+     * - Development: plus akun contoh (password: "password") dan materi contoh.
      */
     public function run(): void
     {
@@ -21,7 +23,14 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Beginner', 'slug' => 'beginner', 'description' => 'Untuk pemula: kosakata dasar, perkenalan diri, dan kalimat sederhana sehari-hari.'],
             ['name' => 'Elementary', 'slug' => 'elementary', 'description' => 'Memperkuat tata bahasa dasar dan mulai bercerita tentang kegiatan sehari-hari.'],
             ['name' => 'Intermediate', 'slug' => 'intermediate', 'description' => 'Percakapan lebih lancar, membaca teks pendek, dan memahami audio yang lebih panjang.'],
-        ])->map(fn (array $data, int $i) => Level::create([...$data, 'order' => $i + 1]));
+        ])->map(fn (array $data, int $i) => Level::firstOrCreate(
+            ['slug' => $data['slug']],
+            [...$data, 'order' => $i + 1],
+        ));
+
+        if (app()->isProduction()) {
+            return; // Jangan pernah membuat akun berpassword "password" di server.
+        }
 
         User::factory()->create([
             'name' => 'Admin KIB',

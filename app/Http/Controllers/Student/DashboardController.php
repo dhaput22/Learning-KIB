@@ -18,7 +18,8 @@ class DashboardController extends Controller
 
         // Guru & admin bekerja di panel Filament.
         if (StudentAccess::isStaff($user)) {
-            return redirect('/admin');
+            // Inertia::location = muat penuh halaman Filament (bukan pop-up di dalam halaman React).
+            return Inertia::location(url('/admin'));
         }
 
         $progress = new StudentProgress($user);

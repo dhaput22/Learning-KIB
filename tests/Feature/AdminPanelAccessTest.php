@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -55,6 +56,18 @@ class AdminPanelAccessTest extends TestCase
         $this->actingAs($this->userWithRole(Role::Siswa))
             ->get(route('dashboard'))
             ->assertOk();
+    }
+
+    /** Setelah login lewat halaman React (Inertia), panel admin harus dimuat penuh, bukan jadi pop-up. */
+    public function test_inertia_visit_to_dashboard_forces_full_page_load_of_admin_panel(): void
+    {
+        $this->actingAs($this->userWithRole(Role::Guru))
+            ->get(route('dashboard'), [
+                'X-Inertia' => 'true',
+                'X-Inertia-Version' => (string) app(HandleInertiaRequests::class)->version(request()),
+            ])
+            ->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', url('/admin'));
     }
 
     public function test_role_cannot_be_mass_assigned(): void

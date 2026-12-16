@@ -45,3 +45,19 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         void navigator.serviceWorker.register('/sw.js', { scope: '/' });
     });
 }
+
+// Saat development (`composer run dev`), cabut service worker sisa build produksi
+// supaya tidak menampilkan halaman offline atau aset lama dari cache.
+if (import.meta.env.DEV && 'serviceWorker' in navigator) {
+    void navigator.serviceWorker
+        .getRegistrations()
+        .then(async (registrations) => {
+            if (registrations.length === 0) {
+                return;
+            }
+
+            await Promise.all(registrations.map((r) => r.unregister()));
+            const keys = await caches.keys();
+            await Promise.all(keys.map((key) => caches.delete(key)));
+        });
+}

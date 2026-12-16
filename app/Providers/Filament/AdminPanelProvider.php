@@ -27,7 +27,6 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->login()
             ->brandName('KIB English')
             ->brandLogo(fn () => view('filament.brand'))
             ->brandLogoHeight('2.25rem')

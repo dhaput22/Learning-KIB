@@ -71,7 +71,8 @@ class AuthenticationTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('logout'));
 
-        $response->assertRedirect(route('home'));
+        // Logout kembali ke halaman login umum (lihat App\Http\Responses\LogoutResponse).
+        $response->assertRedirect(route('login'));
 
         $this->assertGuest();
     }
