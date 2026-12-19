@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property array<string, mixed>|null $content isi blok, bentuknya tergantung $type
+ */
 #[Fillable(['lesson_id', 'type', 'content', 'order'])]
 class LessonBlock extends Model
 {

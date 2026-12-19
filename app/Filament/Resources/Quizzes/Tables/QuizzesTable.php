@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Quizzes\Tables;
 
+use App\Models\Quiz;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -28,7 +29,7 @@ class QuizzesTable
                     ->searchable(),
                 TextColumn::make('placement')
                     ->label('Untuk')
-                    ->state(fn ($record) => $record->lesson?->title ?? ($record->unit ? 'Unit: '.$record->unit->title : '—'))
+                    ->state(fn (Quiz $record) => $record->lesson->title ?? ($record->unit ? 'Unit: '.$record->unit->title : '—'))
                     ->color('gray'),
                 TextColumn::make('questions_count')
                     ->label('Soal')

@@ -1,6 +1,6 @@
 # Deploy KIB English
 
-KIB English adalah aplikasi Laravel biasa: butuh **PHP 8.3+ (disarankan 8.4)**, **MySQL 8 / MariaDB 10.6+**,
+KIB English adalah aplikasi Laravel biasa: butuh **PHP 8.4.1 atau lebih baru** (8.3 tidak bisa, karena paket di `composer.lock` butuh 8.4.1+), **MySQL 8 / MariaDB 10.6+**,
 penyimpanan file permanen (untuk gambar, audio, PDF yang diunggah guru), dan **HTTPS** (wajib untuk PWA).
 
 > **Jangan deploy ke Vercel/Netlify.** Platform serverless itu tidak punya PHP saat build, tidak menyimpan
@@ -141,5 +141,5 @@ Sertifikat HTTPS gratis: `sudo certbot --nginx -d <domain>`.
 - [ ] Tidak ada akun `@kib.test` (seeder produksi tidak membuatnya; jangan impor database dari laptop).
 - [ ] Password database & email hanya ada di `.env` server, tidak di GitHub.
 - [ ] Backup rutin: database (`mysqldump`) **dan** folder `storage/app` (berisi PDF, gambar, audio).
-- [ ] Kalau di balik Cloudflare/load balancer: aktifkan `trustProxies` di `bootstrap/app.php`.
+- [ ] Kalau di balik Cloudflare/load balancer: isi `TRUSTED_PROXIES` di `.env` dengan alamat IP proxy-nya.
 - [ ] Pertimbangkan menutup pendaftaran mandiri (`/register`) kalau akun siswa selalu dibuat guru.

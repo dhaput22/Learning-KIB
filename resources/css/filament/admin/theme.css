@@ -18,7 +18,9 @@
 .fi-section,
 .fi-ta,
 .fi-wi-stats-overview-stat {
-    animation: kib-fade-up 0.3s ease-out both;
+    /* "backwards", bukan "both": setelah animasi selesai transform harus hilang.
+       Transform yang tertinggal membuat dropdown (select, filter) tertutup elemen di bawahnya. */
+    animation: kib-fade-up 0.3s ease-out backwards;
 }
 .fi-wi-stats-overview-stat:nth-child(2) {
     animation-delay: 0.06s;
@@ -55,7 +57,7 @@
 }
 
 .fi-simple-layout {
-    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%);
+    background: linear-gradient(135deg, #eef0fb 0%, #ffffff 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -119,7 +119,11 @@ class QuizController extends Controller
         ]);
     }
 
-    /** Opsi soal tanpa kunci jawaban. */
+    /**
+     * Opsi soal tanpa kunci jawaban.
+     *
+     * @return array<string, mixed>|null
+     */
     private function publicOptions(Question $q): ?array
     {
         $o = $q->options ?? [];

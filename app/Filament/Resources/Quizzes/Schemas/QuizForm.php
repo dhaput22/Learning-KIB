@@ -144,7 +144,7 @@ class QuizForm
                     ->addActionLabel('Tambah pilihan')
                     ->reorderable()
                     ->rule(fn () => function (string $attribute, mixed $value, Closure $fail) {
-                        $correct = collect($value)->filter(fn ($c) => (bool) ($c['is_correct'] ?? false))->count();
+                        $correct = collect(is_array($value) ? $value : [])->filter(fn ($c) => (bool) ($c['is_correct'] ?? false))->count();
                         if ($correct !== 1) {
                             $fail('Tandai tepat satu pilihan sebagai jawaban benar.');
                         }
@@ -193,7 +193,8 @@ class QuizForm
         return in_array($value, array_map(fn (QuestionType $t) => $t->value, $types), true);
     }
 
-    private static function itemLabel(array $state): ?string
+    /** @param  array<string, mixed>  $state */
+    private static function itemLabel(array $state): string
     {
         $type = QuestionType::tryFrom((string) (($state['type'] ?? null) instanceof QuestionType ? $state['type']->value : ($state['type'] ?? '')));
         $prompt = Str::limit(trim((string) ($state['prompt'] ?? '')), 60);

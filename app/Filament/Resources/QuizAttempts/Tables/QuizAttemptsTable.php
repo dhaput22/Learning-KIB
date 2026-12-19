@@ -83,6 +83,6 @@ class QuizAttemptsTable
 
     private static function passed(QuizAttempt $record): bool
     {
-        return $record->score !== null && $record->score >= ($record->quiz?->passing_score ?? 70);
+        return $record->score !== null && $record->score >= $record->quiz->passing_score;
     }
 }

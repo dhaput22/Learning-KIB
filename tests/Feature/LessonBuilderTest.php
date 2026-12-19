@@ -7,6 +7,7 @@ use App\Enums\Role;
 use App\Filament\Resources\Lessons\Pages\CreateLesson;
 use App\Filament\Resources\Lessons\Pages\EditLesson;
 use App\Filament\Resources\Levels\Pages\CreateLevel;
+use App\Filament\Resources\Levels\Pages\EditLevel;
 use App\Filament\Resources\Units\Pages\ListUnits;
 use App\Models\Lesson;
 use App\Models\Level;
@@ -51,12 +52,35 @@ class LessonBuilderTest extends TestCase
     public function test_guru_can_create_level_with_generated_slug(): void
     {
         Livewire::test(CreateLevel::class)
+            ->assertFormFieldDoesNotExist('slug')
             ->fillForm(['name' => 'Pre Intermediate'])
-            ->assertSchemaStateSet(['slug' => 'pre-intermediate'])
             ->call('create')
             ->assertHasNoFormErrors();
 
-        $this->assertDatabaseHas('levels', ['slug' => 'pre-intermediate']);
+        $this->assertDatabaseHas('levels', ['name' => 'Pre Intermediate', 'slug' => 'pre-intermediate']);
+    }
+
+    public function test_level_with_same_name_gets_its_own_slug(): void
+    {
+        Livewire::test(CreateLevel::class)
+            ->fillForm(['name' => 'Beginner'])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $this->assertDatabaseHas('levels', ['slug' => 'beginner-2']);
+    }
+
+    public function test_renaming_level_keeps_its_slug(): void
+    {
+        $level = Level::where('slug', 'beginner')->firstOrFail();
+
+        Livewire::test(EditLevel::class, ['record' => $level->getRouteKey()])
+            ->fillForm(['name' => 'Starter'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('beginner', $level->fresh()->slug);
+        $this->assertSame('Starter', $level->fresh()->name);
     }
 
     public function test_unit_list_renders(): void

@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * Kuis menempel ke lesson ATAU unit, jadi keduanya boleh kosong.
+ *
+ * @property-read Lesson|null $lesson
+ * @property-read Unit|null $unit
+ */
 #[Fillable(['lesson_id', 'unit_id', 'title', 'time_limit', 'passing_score', 'is_published'])]
 class Quiz extends Model
 {

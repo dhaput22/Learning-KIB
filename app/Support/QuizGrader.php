@@ -29,12 +29,12 @@ class QuizGrader
                 && filter_var($given, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) === (bool) $answer['value'],
 
             QuestionType::FillBlank => is_scalar($given)
-                && collect($answer['accepted'] ?? [])
+                && collect(is_array($answer['accepted'] ?? null) ? $answer['accepted'] : [])
                     ->map(fn ($a) => self::normalize((string) $a))
                     ->contains(self::normalize((string) $given)),
 
             QuestionType::Matching => is_array($given)
-                && ($pairs = $answer['pairs'] ?? []) !== []
+                && is_array($pairs = $answer['pairs'] ?? null) && $pairs !== []
                 && collect($pairs)->every(fn ($p) => isset($given[$p['left']])
                     && self::normalize((string) $given[$p['left']]) === self::normalize($p['right'])),
         };

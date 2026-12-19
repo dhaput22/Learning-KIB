@@ -19,13 +19,16 @@ class ImageOptimizer
         $image = self::load($file);
 
         if ($image === null) {
-            return $file->store($directory, $disk);
+            return $file->store($directory, $disk)
+                ?: throw new \RuntimeException('Gagal menyimpan gambar.');
         }
 
         if (imagesx($image) > self::MAX_WIDTH) {
             $scaled = imagescale($image, self::MAX_WIDTH);
-            imagedestroy($image);
-            $image = $scaled;
+            if ($scaled !== false) {
+                imagedestroy($image);
+                $image = $scaled;
+            }
         }
 
         imagepalettetotruecolor($image);

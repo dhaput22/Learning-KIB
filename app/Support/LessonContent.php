@@ -40,7 +40,8 @@ class LessonContent
                 'download_url' => route('learn.pdf', [$block->lesson_id, $block->id, 'download' => 1]),
                 'title' => self::pdfTitle($c),
             ] : null,
-            BlockType::Quiz => ($quiz = Quiz::find($c['quiz_id'] ?? null)) && ($summary = $quizSummary($quiz))
+            BlockType::Quiz => is_numeric($c['quiz_id'] ?? null)
+                && ($quiz = Quiz::find((int) $c['quiz_id'])) && ($summary = $quizSummary($quiz))
                 ? ['quiz' => $summary]
                 : null,
         };
@@ -108,14 +109,14 @@ class LessonContent
         }
 
         $youtubeId = match (true) {
-            in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com'], true) && $path === '/watch' => $query['v'] ?? null,
+            in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com'], true) && $path === '/watch' => is_string($query['v'] ?? null) ? $query['v'] : null,
             in_array($host, ['youtube.com', 'www.youtube.com'], true) && preg_match('#^/(embed|shorts|live)/([\w-]+)#', $path, $m) => $m[2],
             $host === 'youtu.be' => ltrim($path, '/'),
             default => null,
         };
 
         if ($youtubeId !== null) {
-            return preg_match('/^[\w-]{6,20}$/', (string) $youtubeId)
+            return preg_match('/^[\w-]{6,20}$/', $youtubeId)
                 ? "https://www.youtube-nocookie.com/embed/{$youtubeId}?rel=0"
                 : null;
         }

@@ -20,7 +20,7 @@ trait HasOrder
                 $query->where($scope, $model->{$scope});
             }
 
-            $model->order = (int) $query->max('order') + 1;
+            $model->order = max(0, (int) $query->max('order')) + 1;
         });
     }
 }

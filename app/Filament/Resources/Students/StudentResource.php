@@ -38,7 +38,7 @@ class StudentResource extends Resource
     /** @return Builder<User> */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->where('role', Role::Siswa);
+        return User::query()->where('role', Role::Siswa);
     }
 
     public static function form(Schema $schema): Schema

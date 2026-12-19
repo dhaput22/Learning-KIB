@@ -19,11 +19,10 @@ class StudentProgress
     /** @return array<int, true> lesson_id => true */
     public function completedIds(): array
     {
-        return $this->completed ??= $this->user->lessonProgress()
-            ->whereNotNull('completed_at')
-            ->pluck('lesson_id')
-            ->mapWithKeys(fn ($id) => [$id => true])
-            ->all();
+        return $this->completed ??= array_fill_keys(
+            $this->user->lessonProgress()->whereNotNull('completed_at')->pluck('lesson_id')->all(),
+            true,
+        );
     }
 
     public function isDone(Lesson $lesson): bool
@@ -61,7 +60,11 @@ class StudentProgress
         ];
     }
 
-    /** Lesson terbit pertama yang belum selesai (untuk tombol "Lanjutkan belajar"). */
+    /**
+     * Lesson terbit pertama yang belum selesai (untuk tombol "Lanjutkan belajar").
+     *
+     * @param  Collection<int, Unit>|null  $units
+     */
     public function nextLesson(?Collection $units = null): ?Lesson
     {
         foreach ($units ?? $this->units() as $unit) {

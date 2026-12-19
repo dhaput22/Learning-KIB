@@ -37,7 +37,7 @@ class QuestionData
                 return [['audio' => $data['audio'] ?? null, ...$options], $answer];
             })(),
             QuestionType::TrueFalse => [null, ['value' => filter_var($data['tf_answer'] ?? false, FILTER_VALIDATE_BOOLEAN)]],
-            QuestionType::FillBlank => [null, ['accepted' => array_values(array_filter(array_map('trim', $data['accepted'] ?? []), 'strlen'))]],
+            QuestionType::FillBlank => [null, ['accepted' => array_values(array_filter(array_map(fn ($a) => trim((string) $a), self::list($data['accepted'] ?? null)), fn (string $a) => $a !== ''))]],
             QuestionType::Matching => self::pairsToStorage($data['pairs'] ?? []),
         };
 
@@ -62,7 +62,7 @@ class QuestionData
         $form = Arr::except($data, ['options', 'answer']);
 
         match ($type) {
-            QuestionType::MultipleChoice, QuestionType::Listening => $form['choices'] = collect($options['choices'] ?? [])
+            QuestionType::MultipleChoice, QuestionType::Listening => $form['choices'] = collect(self::list($options['choices'] ?? null))
                 ->map(fn (string $text, int $i) => ['text' => $text, 'is_correct' => $i === ($answer['index'] ?? null)])
                 ->all(),
             QuestionType::TrueFalse => $form['tf_answer'] = ($answer['value'] ?? true) ? '1' : '0',
@@ -78,7 +78,10 @@ class QuestionData
         return $form;
     }
 
-    /** @return array{0: array{choices: list<string>}, 1: array{index: int|null}} */
+    /**
+     * @param  array<array-key, mixed>  $choices
+     * @return array{0: array{choices: list<string>}, 1: array{index: int|null}}
+     */
     private static function choicesToStorage(array $choices): array
     {
         $choices = array_values($choices);
@@ -90,7 +93,10 @@ class QuestionData
         ];
     }
 
-    /** @return array{0: array{left: list<string>, right: list<string>}, 1: array{pairs: list<array{left: string, right: string}>}} */
+    /**
+     * @param  array<array-key, mixed>  $pairs
+     * @return array{0: array{left: list<string>, right: list<string>}, 1: array{pairs: list<array{left: string, right: string}>}}
+     */
     private static function pairsToStorage(array $pairs): array
     {
         $pairs = array_values(array_map(fn ($p) => [
@@ -107,6 +113,7 @@ class QuestionData
         ];
     }
 
+    /** @return array<array-key, mixed>|null */
     private static function decode(mixed $value): ?array
     {
         if (is_string($value)) {
@@ -114,5 +121,11 @@ class QuestionData
         }
 
         return is_array($value) ? $value : null;
+    }
+
+    /** @return array<array-key, mixed> nilai non-array dianggap kosong */
+    private static function list(mixed $value): array
+    {
+        return is_array($value) ? $value : [];
     }
 }

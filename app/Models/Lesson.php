@@ -46,13 +46,12 @@ class Lesson extends Model
      */
     public function blocksForBuilder(): array
     {
-        return $this->blocks()->get()
+        return array_values($this->blocks()->get()
             ->map(fn (LessonBlock $block) => [
                 'type' => $block->type->value,
                 'data' => $block->content ?? [],
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**

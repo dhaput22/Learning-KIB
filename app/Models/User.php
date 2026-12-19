@@ -89,13 +89,21 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
         return $this->belongsTo(Level::class);
     }
 
-    /** Kelas yang diikuti (siswa). @return BelongsToMany<Classroom, $this> */
+    /**
+     * Kelas yang diikuti (siswa).
+     *
+     * @return BelongsToMany<Classroom, $this>
+     */
     public function classrooms(): BelongsToMany
     {
         return $this->belongsToMany(Classroom::class)->withTimestamps();
     }
 
-    /** Kelas yang diajar (guru). @return HasMany<Classroom, $this> */
+    /**
+     * Kelas yang diajar (guru).
+     *
+     * @return HasMany<Classroom, $this>
+     */
     public function teachingClassrooms(): HasMany
     {
         return $this->hasMany(Classroom::class, 'guru_id');

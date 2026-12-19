@@ -36,9 +36,9 @@ class DashboardController extends Controller
             ->map(fn ($a) => [
                 'id' => $a->id,
                 'quiz_id' => $a->quiz_id,
-                'title' => $a->quiz?->title,
+                'title' => $a->quiz->title,
                 'score' => $a->score,
-                'passed' => $a->score >= ($a->quiz?->passing_score ?? 70),
+                'passed' => $a->score >= $a->quiz->passing_score,
                 'finished_at' => $a->finished_at?->toIso8601String(),
             ]);
 

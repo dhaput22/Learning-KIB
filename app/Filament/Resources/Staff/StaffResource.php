@@ -56,7 +56,7 @@ class StaffResource extends Resource
     /** @return Builder<User> */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->whereIn('role', [Role::Guru, Role::Admin]);
+        return User::query()->whereIn('role', [Role::Guru, Role::Admin]);
     }
 
     public static function form(Schema $schema): Schema
