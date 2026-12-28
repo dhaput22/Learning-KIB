@@ -30,6 +30,13 @@ class StudentAccess
             || ($lesson->is_published && self::canViewUnit($user, $lesson->unit));
     }
 
+    /** Siswa baru boleh melihat kunci setelah mengerjakan kuisnya minimal sekali. */
+    public static function canSeeAnswerKey(User $user, Quiz $quiz): bool
+    {
+        return self::isStaff($user)
+            || $quiz->attempts()->where('user_id', $user->id)->whereNotNull('finished_at')->exists();
+    }
+
     public static function canViewQuiz(User $user, Quiz $quiz): bool
     {
         if (self::isStaff($user)) {

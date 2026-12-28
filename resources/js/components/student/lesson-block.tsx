@@ -2,6 +2,7 @@ import { Headphones } from 'lucide-react';
 import { useState } from 'react';
 import { PdfViewer } from '@/components/student/pdf-viewer';
 import { QuizCard } from '@/components/student/quiz-card';
+import { Vocabulary } from '@/components/student/vocabulary';
 import type { LessonBlock as Block } from '@/types';
 
 export function LessonBlock({ block }: { block: Block }) {
@@ -56,6 +57,9 @@ export function LessonBlock({ block }: { block: Block }) {
 
         case 'audio':
             return <AudioBlock block={block} />;
+
+        case 'vocabulary':
+            return <Vocabulary title={block.title} items={block.items} />;
 
         case 'pdf':
             return (

@@ -39,6 +39,7 @@ npm ci && npm run build && rm -rf node_modules
 
 php artisan migrate --force
 php artisan db:seed --force       # di produksi hanya membuat 3 level (tanpa akun contoh)
+php artisan db:seed --class=StarterVocabularySeeder --force   # opsional: 150 kosakata awal (Beginner–Intermediate)
 php artisan storage:link
 php artisan kib:create-admin      # buat akun admin pertama; password tidak tampil saat diketik
 

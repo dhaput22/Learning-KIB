@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect } from 'react';
 import { QuestionPrompt } from '@/components/student/question-input';
+import { QuizDownloads } from '@/components/student/quiz-downloads';
 import { cn } from '@/lib/utils';
 import { show as quizShow } from '@/routes/quiz';
 import type { AnswerValue, BackLink, Question } from '@/types';
@@ -95,6 +96,10 @@ export default function QuizResult({ quiz, attempt, back, questions }: Props) {
                     </Link>
                 </div>
             </section>
+
+            <div className="mt-4">
+                <QuizDownloads quizId={quiz.id} withKey />
+            </div>
 
             <h2 className="mt-8 mb-3 text-lg font-semibold">Pembahasan</h2>
             <ol className="space-y-4">

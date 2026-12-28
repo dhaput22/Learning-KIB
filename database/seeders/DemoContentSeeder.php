@@ -31,6 +31,11 @@ class DemoContentSeeder extends Seeder
         ]);
         $hello->syncBlocks([
             ['type' => 'text', 'data' => ['body' => '<h2>Greetings</h2><p>Kita bisa menyapa dengan <strong>Hello</strong> atau <strong>Hi</strong>. Untuk situasi formal, gunakan:</p><ul><li><strong>Good morning</strong> — pagi</li><li><strong>Good afternoon</strong> — siang/sore</li><li><strong>Good evening</strong> — malam</li></ul><blockquote>Tip: "Good night" dipakai saat berpisah atau mau tidur, bukan untuk menyapa.</blockquote>']],
+            ['type' => 'vocabulary', 'data' => ['title' => 'Kosakata sapaan', 'items' => [
+                ['text' => 'Good morning', 'phonetic' => '/ɡʊd ˈmɔːr.nɪŋ/', 'meaning' => 'Selamat pagi', 'example' => 'Good morning, Mr. Budi.', 'example_meaning' => 'Selamat pagi, Pak Budi.'],
+                ['text' => 'Good evening', 'phonetic' => '/ɡʊd ˈiːv.nɪŋ/', 'meaning' => 'Selamat malam (saat bertemu)', 'example' => 'Good evening, everyone.', 'example_meaning' => 'Selamat malam, semuanya.'],
+                ['text' => 'See you tomorrow', 'phonetic' => '/siː juː təˈmɑːr.oʊ/', 'meaning' => 'Sampai jumpa besok'],
+            ]]],
             ['type' => 'video', 'data' => ['url' => 'https://www.youtube.com/watch?v=gVIFEVLzP4o', 'caption' => 'Contoh video (YouTube)']],
         ]);
 

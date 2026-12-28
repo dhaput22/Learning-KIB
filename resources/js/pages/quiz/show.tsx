@@ -6,6 +6,7 @@ import {
     QuestionPrompt,
     isAnswered,
 } from '@/components/student/question-input';
+import { QuizDownloads } from '@/components/student/quiz-downloads';
 import { ProgressBar } from '@/components/student/progress-bar';
 import { cn } from '@/lib/utils';
 import { submit as submitRoute } from '@/routes/quiz';
@@ -15,6 +16,7 @@ type Props = {
     quiz: QuizSummary & { time_limit: number | null };
     back: BackLink;
     questions: Question[];
+    can_download_key: boolean;
     preview: boolean;
     started_at: string;
 };
@@ -23,6 +25,7 @@ export default function QuizShow({
     quiz,
     back,
     questions,
+    can_download_key,
     preview,
     started_at,
 }: Props) {
@@ -189,6 +192,10 @@ export default function QuizShow({
                     </button>
                 )}
             </nav>
+
+            <div className="mt-8 border-t pt-5">
+                <QuizDownloads quizId={quiz.id} withKey={can_download_key} />
+            </div>
         </>
     );
 }

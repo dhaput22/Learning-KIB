@@ -15,6 +15,15 @@ export type QuizSummary = {
     passing_score: number;
 };
 
+export type VocabularyItem = {
+    text: string;
+    phonetic: string | null;
+    meaning: string;
+    example: string | null;
+    example_meaning: string | null;
+    audio_url: string | null;
+};
+
 export type LessonBlock =
     | { id: number; type: 'text'; html: string }
     | { id: number; type: 'image'; url: string; caption: string | null }
@@ -32,6 +41,12 @@ export type LessonBlock =
           url: string;
           download_url: string;
           title: string;
+      }
+    | {
+          id: number;
+          type: 'vocabulary';
+          title: string;
+          items: VocabularyItem[];
       }
     | { id: number; type: 'quiz'; quiz: QuizSummary };
 

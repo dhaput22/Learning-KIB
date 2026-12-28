@@ -1,0 +1,169 @@
+# Format: kata | cara baca | arti | contoh kalimat | arti contoh kalimat
+@ beginner
+# Keluarga & orang
+father | /ˈfɑːðər/ | ayah | My father is a teacher. | Ayah saya seorang guru.
+mother | /ˈmʌðər/ | ibu | My mother cooks every day. | Ibu saya memasak setiap hari.
+brother | /ˈbrʌðər/ | saudara laki-laki | I have one brother. | Saya punya satu saudara laki-laki.
+sister | /ˈsɪstər/ | saudara perempuan | Her sister is six years old. | Saudara perempuannya berumur enam tahun.
+child | /tʃaɪld/ | anak | The child is happy. | Anak itu senang.
+friend | /frend/ | teman | Dewi is my best friend. | Dewi adalah sahabat saya.
+teacher | /ˈtiːtʃər/ | guru | Our teacher is kind. | Guru kami baik hati.
+student | /ˈstuːdnt/ | siswa, murid | I am a new student. | Saya siswa baru.
+neighbor | /ˈneɪbər/ | tetangga | My neighbor has a cat. | Tetangga saya punya seekor kucing.
+people | /ˈpiːpl/ | orang-orang | Many people live here. | Banyak orang tinggal di sini.
+# Di rumah
+house | /haʊs/ | rumah | This is my house. | Ini rumah saya.
+kitchen | /ˈkɪtʃɪn/ | dapur | Mom is in the kitchen. | Ibu ada di dapur.
+bedroom | /ˈbedruːm/ | kamar tidur | My bedroom is small. | Kamar tidur saya kecil.
+door | /dɔːr/ | pintu | Please close the door. | Tolong tutup pintunya.
+window | /ˈwɪndoʊ/ | jendela | Open the window, please. | Tolong buka jendelanya.
+table | /ˈteɪbl/ | meja | The book is on the table. | Buku itu ada di atas meja.
+chair | /tʃer/ | kursi | Sit on this chair. | Duduklah di kursi ini.
+bed | /bed/ | tempat tidur | The cat sleeps on my bed. | Kucing itu tidur di tempat tidur saya.
+key | /kiː/ | kunci | Where is my key? | Di mana kunci saya?
+clock | /klɑːk/ | jam dinding | The clock is on the wall. | Jam itu ada di dinding.
+# Makanan & minuman
+rice | /raɪs/ | nasi, beras | I eat rice every day. | Saya makan nasi setiap hari.
+bread | /bred/ | roti | He eats bread for breakfast. | Dia sarapan roti.
+egg | /eɡ/ | telur | I want a fried egg. | Saya mau telur goreng.
+fish | /fɪʃ/ | ikan | We eat fish for dinner. | Kami makan ikan untuk makan malam.
+chicken | /ˈtʃɪkɪn/ | ayam | This chicken is spicy. | Ayam ini pedas.
+vegetable | /ˈvedʒtəbl/ | sayur | Carrots are my favorite vegetable. | Wortel adalah sayur kesukaan saya.
+fruit | /fruːt/ | buah | Fruit is good for you. | Buah baik untukmu.
+water | /ˈwɔːtər/ | air | Can I have some water? | Boleh saya minta air?
+milk | /mɪlk/ | susu | The baby drinks milk. | Bayi itu minum susu.
+hungry | /ˈhʌŋɡri/ | lapar | I am very hungry. | Saya sangat lapar.
+# Kegiatan sehari-hari
+wake up | /weɪk ʌp/ | bangun tidur | I wake up at five. | Saya bangun pukul lima.
+eat | /iːt/ | makan | We eat together. | Kami makan bersama.
+drink | /drɪŋk/ | minum | I drink tea in the morning. | Saya minum teh di pagi hari.
+go | /ɡoʊ/ | pergi | They go to school by bus. | Mereka pergi ke sekolah naik bus.
+read | /riːd/ | membaca | She likes to read books. | Dia suka membaca buku.
+write | /raɪt/ | menulis | Write your name here. | Tulis namamu di sini.
+listen | /ˈlɪsn/ | mendengarkan | Listen to the teacher. | Dengarkan gurunya.
+speak | /spiːk/ | berbicara | I speak English every day. | Saya berbicara bahasa Inggris setiap hari.
+play | /pleɪ/ | bermain | The children play outside. | Anak-anak bermain di luar.
+sleep | /sliːp/ | tidur | I sleep at nine. | Saya tidur pukul sembilan.
+# Kata sifat dasar
+big | /bɪɡ/ | besar | They have a big house. | Mereka punya rumah besar.
+small | /smɔːl/ | kecil | The bag is too small. | Tas itu terlalu kecil.
+good | /ɡʊd/ | baik, bagus | That is a good idea. | Itu ide yang bagus.
+bad | /bæd/ | buruk | The weather is bad today. | Cuaca hari ini buruk.
+hot | /hɑːt/ | panas | Batam is hot. | Batam panas.
+cold | /koʊld/ | dingin | This water is cold. | Air ini dingin.
+new | /nuː/ | baru | I have new shoes. | Saya punya sepatu baru.
+old | /oʊld/ | tua, lama | That is an old car. | Itu mobil tua.
+happy | /ˈhæpi/ | senang, bahagia | I am happy to see you. | Saya senang bertemu denganmu.
+tired | /ˈtaɪərd/ | lelah | He is tired after work. | Dia lelah setelah bekerja.
+@ elementary
+# Perjalanan & arah
+airport | /ˈerpɔːrt/ | bandara | We arrived at the airport early. | Kami tiba di bandara lebih awal.
+ticket | /ˈtɪkɪt/ | tiket | I bought a ticket online. | Saya membeli tiket secara online.
+luggage | /ˈlʌɡɪdʒ/ | bagasi, koper | Her luggage is very heavy. | Kopernya sangat berat.
+bridge | /brɪdʒ/ | jembatan | Cross the bridge and turn left. | Seberangi jembatan lalu belok kiri.
+straight | /streɪt/ | lurus | Go straight for two blocks. | Jalan lurus dua blok.
+corner | /ˈkɔːrnər/ | sudut, pojok | The bank is on the corner. | Bank itu ada di pojok jalan.
+near | /nɪr/ | dekat | Is there a hotel near here? | Apakah ada hotel di dekat sini?
+between | /bɪˈtwiːn/ | di antara | The shop is between the school and the park. | Toko itu di antara sekolah dan taman.
+arrive | /əˈraɪv/ | tiba | The ferry arrives at noon. | Feri tiba pada tengah hari.
+travel | /ˈtrævl/ | bepergian | They travel to Singapore every year. | Mereka bepergian ke Singapura setiap tahun.
+# Belanja & uang
+buy | /baɪ/ | membeli | I want to buy a new phone. | Saya ingin membeli ponsel baru.
+sell | /sel/ | menjual | They sell fresh fruit. | Mereka menjual buah segar.
+price | /praɪs/ | harga | What is the price of this shirt? | Berapa harga kemeja ini?
+cheap | /tʃiːp/ | murah | This market is cheap. | Pasar ini murah.
+expensive | /ɪkˈspensɪv/ | mahal | That watch is too expensive. | Jam tangan itu terlalu mahal.
+discount | /ˈdɪskaʊnt/ | diskon | Can you give me a discount? | Bisakah Anda memberi saya diskon?
+pay | /peɪ/ | membayar | You can pay by card. | Anda bisa membayar dengan kartu.
+borrow | /ˈbɑːroʊ/ | meminjam | May I borrow your pen? | Boleh saya pinjam pulpenmu?
+receipt | /rɪˈsiːt/ | struk, tanda terima | Please keep the receipt. | Tolong simpan struknya.
+customer | /ˈkʌstəmər/ | pelanggan | The customer is waiting. | Pelanggan itu sedang menunggu.
+# Kesehatan
+headache | /ˈhedeɪk/ | sakit kepala | I have a bad headache. | Saya sakit kepala berat.
+fever | /ˈfiːvər/ | demam | The boy has a fever. | Anak laki-laki itu demam.
+medicine | /ˈmedɪsn/ | obat | Take this medicine after lunch. | Minum obat ini setelah makan siang.
+healthy | /ˈhelθi/ | sehat | Vegetables keep you healthy. | Sayur membuatmu tetap sehat.
+sick | /sɪk/ | sakit | She was sick yesterday. | Dia sakit kemarin.
+hospital | /ˈhɑːspɪtl/ | rumah sakit | The hospital is open all night. | Rumah sakit itu buka sepanjang malam.
+rest | /rest/ | beristirahat | You should rest at home. | Kamu sebaiknya beristirahat di rumah.
+exercise | /ˈeksərsaɪz/ | berolahraga | I exercise twice a week. | Saya berolahraga dua kali seminggu.
+hurt | /hɜːrt/ | terasa sakit | My back hurts. | Punggung saya sakit.
+better | /ˈbetər/ | lebih baik | I feel better today. | Saya merasa lebih baik hari ini.
+# Cuaca & waktu
+weather | /ˈweðər/ | cuaca | How is the weather today? | Bagaimana cuaca hari ini?
+cloudy | /ˈklaʊdi/ | berawan | It is cloudy this morning. | Pagi ini berawan.
+rain | /reɪn/ | hujan | It will rain tonight. | Nanti malam akan hujan.
+yesterday | /ˈjestərdeɪ/ | kemarin | We met yesterday. | Kami bertemu kemarin.
+tomorrow | /təˈmɑːroʊ/ | besok | See you tomorrow. | Sampai jumpa besok.
+always | /ˈɔːlweɪz/ | selalu | He is always on time. | Dia selalu tepat waktu.
+sometimes | /ˈsʌmtaɪmz/ | kadang-kadang | I sometimes walk to work. | Kadang-kadang saya berjalan kaki ke tempat kerja.
+never | /ˈnevər/ | tidak pernah | She never drinks coffee. | Dia tidak pernah minum kopi.
+early | /ˈɜːrli/ | lebih awal, pagi-pagi | The class starts early. | Kelasnya dimulai pagi-pagi.
+late | /leɪt/ | terlambat | Sorry, I am late. | Maaf, saya terlambat.
+# Kata kerja penting
+run | /rʌn/ | berlari | I run in the park every Sunday. | Saya berlari di taman setiap Minggu.
+bring | /brɪŋ/ | membawa | Bring your book tomorrow. | Bawa bukumu besok.
+forget | /fərˈɡet/ | lupa | Do not forget your homework. | Jangan lupa PR-mu.
+remember | /rɪˈmembər/ | mengingat | I remember your name. | Saya ingat namamu.
+choose | /tʃuːz/ | memilih | Choose the correct answer. | Pilih jawaban yang benar.
+help | /help/ | membantu | Can you help me? | Bisakah kamu membantu saya?
+learn | /lɜːrn/ | belajar | We learn ten new words a day. | Kami belajar sepuluh kata baru sehari.
+answer | /ˈænsər/ | menjawab | Please answer the question. | Tolong jawab pertanyaannya.
+start | /stɑːrt/ | mulai | The movie starts at seven. | Filmnya mulai pukul tujuh.
+finish | /ˈfɪnɪʃ/ | menyelesaikan | I finished my work. | Saya sudah menyelesaikan pekerjaan saya.
+@ intermediate
+# Dunia kerja
+schedule | /ˈskedʒuːl/ | jadwal | Let me check my schedule. | Biar saya periksa jadwal saya.
+meeting | /ˈmiːtɪŋ/ | rapat, pertemuan | The meeting lasted two hours. | Rapat itu berlangsung dua jam.
+deadline | /ˈdedlaɪn/ | tenggat waktu | We must meet the deadline. | Kita harus memenuhi tenggat waktu.
+colleague | /ˈkɑːliːɡ/ | rekan kerja | My colleague helped me with the report. | Rekan kerja saya membantu saya membuat laporan.
+experience | /ɪkˈspɪriəns/ | pengalaman | She has five years of experience. | Dia punya pengalaman lima tahun.
+salary | /ˈsæləri/ | gaji | The salary is paid monthly. | Gaji dibayar setiap bulan.
+apply | /əˈplaɪ/ | melamar, mendaftar | He applied for a job in Batam. | Dia melamar pekerjaan di Batam.
+hire | /ˈhaɪər/ | mempekerjakan | The company hired three new people. | Perusahaan itu mempekerjakan tiga orang baru.
+responsible | /rɪˈspɑːnsəbl/ | bertanggung jawab | I am responsible for this project. | Saya bertanggung jawab atas proyek ini.
+reliable | /rɪˈlaɪəbl/ | dapat diandalkan | We need a reliable driver. | Kami butuh sopir yang dapat diandalkan.
+# Pendapat & diskusi
+agree | /əˈɡriː/ | setuju | I agree with your opinion. | Saya setuju dengan pendapatmu.
+disagree | /ˌdɪsəˈɡriː/ | tidak setuju | They disagree about the plan. | Mereka tidak sepakat tentang rencana itu.
+opinion | /əˈpɪnjən/ | pendapat | In my opinion, it is too risky. | Menurut pendapat saya, itu terlalu berisiko.
+reason | /ˈriːzn/ | alasan | Give me one good reason. | Beri saya satu alasan yang bagus.
+suggest | /səˈdʒest/ | menyarankan | I suggest taking the earlier ferry. | Saya menyarankan naik feri yang lebih awal.
+explain | /ɪkˈspleɪn/ | menjelaskan | Could you explain it again? | Bisakah Anda menjelaskannya lagi?
+although | /ɔːlˈðoʊ/ | meskipun | Although it was raining, we went out. | Meskipun hujan, kami tetap keluar.
+however | /haʊˈevər/ | namun | The room is small; however, it is comfortable. | Kamarnya kecil; namun, nyaman.
+therefore | /ˈðerfɔːr/ | oleh karena itu | He was ill; therefore, he stayed home. | Dia sakit; oleh karena itu, dia tinggal di rumah.
+instead | /ɪnˈsted/ | sebagai gantinya | Let's walk instead. | Mari berjalan kaki saja sebagai gantinya.
+# Lingkungan & masyarakat
+environment | /ɪnˈvaɪrənmənt/ | lingkungan | We must protect the environment. | Kita harus melindungi lingkungan.
+pollution | /pəˈluːʃn/ | polusi | Air pollution is a serious problem. | Polusi udara adalah masalah serius.
+waste | /weɪst/ | limbah, sampah | This factory reduces its waste. | Pabrik ini mengurangi limbahnya.
+recycle | /ˌriːˈsaɪkl/ | mendaur ulang | We recycle plastic bottles. | Kami mendaur ulang botol plastik.
+community | /kəˈmjuːnəti/ | masyarakat, komunitas | The community built a new library. | Masyarakat membangun perpustakaan baru.
+population | /ˌpɑːpjuˈleɪʃn/ | jumlah penduduk | The population is growing quickly. | Jumlah penduduk bertambah dengan cepat.
+government | /ˈɡʌvərnmənt/ | pemerintah | The government repaired the road. | Pemerintah memperbaiki jalan itu.
+volunteer | /ˌvɑːlənˈtɪr/ | sukarelawan | Every volunteer received a shirt. | Setiap sukarelawan menerima kaus.
+protect | /prəˈtekt/ | melindungi | A helmet protects your head. | Helm melindungi kepalamu.
+reduce | /rɪˈduːs/ | mengurangi | Try to reduce sugar. | Cobalah mengurangi gula.
+# Perasaan & kepribadian
+confident | /ˈkɑːnfɪdənt/ | percaya diri | She feels confident in English. | Dia merasa percaya diri berbahasa Inggris.
+nervous | /ˈnɜːrvəs/ | gugup | I was nervous before the interview. | Saya gugup sebelum wawancara.
+proud | /praʊd/ | bangga | Your parents are proud of you. | Orang tuamu bangga padamu.
+disappointed | /ˌdɪsəˈpɔɪntɪd/ | kecewa | He was disappointed with the result. | Dia kecewa dengan hasilnya.
+curious | /ˈkjʊriəs/ | penasaran, ingin tahu | Children are naturally curious. | Anak-anak secara alami ingin tahu.
+patient | /ˈpeɪʃnt/ | sabar | Be patient with yourself. | Bersabarlah dengan dirimu sendiri.
+honest | /ˈɑːnɪst/ | jujur | An honest friend tells the truth. | Teman yang jujur mengatakan kebenaran.
+generous | /ˈdʒenərəs/ | murah hati | Our generous neighbor shared her food. | Tetangga kami yang murah hati membagi makanannya.
+embarrassed | /ɪmˈbærəst/ | malu | I felt embarrassed by my mistake. | Saya merasa malu karena kesalahan saya.
+grateful | /ˈɡreɪtfl/ | bersyukur, berterima kasih | We are grateful for your help. | Kami berterima kasih atas bantuan Anda.
+# Kata kerja lanjutan
+achieve | /əˈtʃiːv/ | mencapai | She achieved her goal. | Dia mencapai tujuannya.
+improve | /ɪmˈpruːv/ | meningkatkan, memperbaiki | I want to improve my speaking. | Saya ingin meningkatkan kemampuan berbicara saya.
+develop | /dɪˈveləp/ | mengembangkan | They developed a new app. | Mereka mengembangkan aplikasi baru.
+compare | /kəmˈper/ | membandingkan | Compare the two pictures. | Bandingkan kedua gambar itu.
+prevent | /prɪˈvent/ | mencegah | Washing your hands prevents illness. | Mencuci tangan mencegah penyakit.
+avoid | /əˈvɔɪd/ | menghindari | Avoid driving at night. | Hindari menyetir pada malam hari.
+require | /rɪˈkwaɪər/ | memerlukan, mewajibkan | This job requires patience. | Pekerjaan ini memerlukan kesabaran.
+provide | /prəˈvaɪd/ | menyediakan | The school provides free books. | Sekolah menyediakan buku gratis.
+consider | /kənˈsɪdər/ | mempertimbangkan | Please consider my offer. | Mohon pertimbangkan tawaran saya.
+accomplish | /əˈkɑːmplɪʃ/ | menyelesaikan, mencapai | We accomplished a lot today. | Kami menyelesaikan banyak hal hari ini.

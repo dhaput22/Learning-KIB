@@ -35,6 +35,10 @@ class LessonContent
                 'title' => $c['title'] ?? null,
                 'transcript' => $c['transcript'] ?? null,
             ] : null,
+            BlockType::Vocabulary => ($items = self::vocabularyItems($c)) !== [] ? [
+                'title' => filled($c['title'] ?? null) ? $c['title'] : 'Kosakata',
+                'items' => $items,
+            ] : null,
             BlockType::Pdf => self::pdfFilePath($c['path'] ?? null) ? [
                 'url' => route('learn.pdf', [$block->lesson_id, $block->id]),
                 'download_url' => route('learn.pdf', [$block->lesson_id, $block->id, 'download' => 1]),
@@ -47,6 +51,32 @@ class LessonContent
         };
 
         return $data === null ? null : ['id' => $block->id, 'type' => $block->type->value, ...$data];
+    }
+
+    /**
+     * @param  array<string, mixed>  $content
+     * @return list<array{text: string, phonetic: ?string, meaning: string, example: ?string, example_meaning: ?string, audio_url: ?string}>
+     */
+    public static function vocabularyItems(array $content): array
+    {
+        $items = [];
+
+        foreach (is_array($content['items'] ?? null) ? $content['items'] : [] as $item) {
+            if (! is_array($item) || blank($item['text'] ?? null)) {
+                continue;
+            }
+
+            $items[] = [
+                'text' => (string) $item['text'],
+                'phonetic' => $item['phonetic'] ?? null,
+                'meaning' => (string) ($item['meaning'] ?? ''),
+                'example' => $item['example'] ?? null,
+                'example_meaning' => $item['example_meaning'] ?? null,
+                'audio_url' => self::fileUrl($item['audio'] ?? null),
+            ];
+        }
+
+        return $items;
     }
 
     public static function sanitize(string $html): string

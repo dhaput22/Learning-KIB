@@ -10,6 +10,7 @@ use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -139,6 +140,52 @@ class LessonForm
                         Textarea::make('transcript')
                             ->label('Transkrip (opsional)')
                             ->rows(3),
+                    ]),
+
+                Block::make(BlockType::Vocabulary->value)
+                    ->label('Kosakata & pelafalan')
+                    ->icon(Heroicon::OutlinedLanguage)
+                    ->schema([
+                        TextInput::make('title')
+                            ->label('Judul (opsional)')
+                            ->placeholder('Kosakata')
+                            ->maxLength(100),
+                        Repeater::make('items')
+                            ->label('Kata atau kalimat')
+                            ->helperText('Siswa bisa mendengarkan pelafalan setiap kata dan contoh kalimatnya.')
+                            ->addActionLabel('Tambah kata')
+                            ->itemLabel(fn (array $state): ?string => $state['text'] ?? null)
+                            ->collapsible()
+                            ->cloneable()
+                            ->minItems(1)
+                            ->columns(2)
+                            ->schema([
+                                TextInput::make('text')
+                                    ->label('Bahasa Inggris')
+                                    ->required()
+                                    ->maxLength(200),
+                                TextInput::make('meaning')
+                                    ->label('Arti')
+                                    ->required()
+                                    ->maxLength(200),
+                                TextInput::make('phonetic')
+                                    ->label('Cara baca (opsional)')
+                                    ->placeholder('/həˈləʊ/')
+                                    ->maxLength(200),
+                                FileUpload::make('audio')
+                                    ->label('Rekaman suara (opsional)')
+                                    ->disk('public')
+                                    ->directory('lessons/vocabulary')
+                                    ->acceptedFileTypes(['audio/mpeg', 'audio/mp3', 'audio/ogg', 'audio/opus', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/x-m4a'])
+                                    ->maxSize(5120)
+                                    ->helperText('Kosongkan untuk memakai suara otomatis.'),
+                                TextInput::make('example')
+                                    ->label('Contoh kalimat (opsional)')
+                                    ->maxLength(300),
+                                TextInput::make('example_meaning')
+                                    ->label('Arti contoh kalimat (opsional)')
+                                    ->maxLength(300),
+                            ]),
                     ]),
 
                 Block::make(BlockType::Pdf->value)

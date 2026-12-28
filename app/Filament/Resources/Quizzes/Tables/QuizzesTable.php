@@ -3,9 +3,12 @@
 namespace App\Filament\Resources\Quizzes\Tables;
 
 use App\Models\Quiz;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -56,6 +59,7 @@ class QuizzesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                self::downloadActions()->iconButton()->tooltip('Unduh PDF'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
@@ -63,5 +67,24 @@ class QuizzesTable
                 ]),
             ])
             ->emptyStateHeading('Belum ada kuis');
+    }
+
+    /** Unduhan PDF; dipakai juga di halaman edit kuis. */
+    public static function downloadActions(): ActionGroup
+    {
+        return ActionGroup::make([
+            Action::make('downloadQuestions')
+                ->label('Lembar soal')
+                ->icon(Heroicon::OutlinedDocumentText)
+                ->url(fn (Quiz $record) => route('quiz.download', [$record, 'soal'])),
+            Action::make('downloadKey')
+                ->label('Kunci & pembahasan')
+                ->icon(Heroicon::OutlinedKey)
+                ->url(fn (Quiz $record) => route('quiz.download', [$record, 'kunci'])),
+        ])
+            ->label('Unduh PDF')
+            ->icon(Heroicon::OutlinedArrowDownTray)
+            ->button()
+            ->color('gray');
     }
 }

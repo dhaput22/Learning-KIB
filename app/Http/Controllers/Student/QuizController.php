@@ -38,6 +38,7 @@ class QuizController extends Controller
                 'prompt' => $q->prompt,
                 'options' => $this->publicOptions($q),
             ])->values(),
+            'can_download_key' => StudentAccess::canSeeAnswerKey($user, $quiz),
             'preview' => StudentAccess::isStaff($user),
             'started_at' => now()->toIso8601String(),
         ]);

@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Home, UserRound } from 'lucide-react';
+import { BookOpen, Home, Languages, UserRound } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import AppLogo from '@/components/app-logo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -11,7 +11,7 @@ import {
 import { UserMenuContent } from '@/components/user-menu-content';
 import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
-import { dashboard } from '@/routes';
+import { dashboard, vocabulary } from '@/routes';
 import { index as learnIndex } from '@/routes/learn';
 import { edit as profileEdit } from '@/routes/profile';
 
@@ -27,6 +27,12 @@ const navItems = [
         href: learnIndex.url(),
         icon: BookOpen,
         match: ['/belajar', '/kuis'],
+    },
+    {
+        title: 'Kosakata',
+        href: vocabulary.url(),
+        icon: Languages,
+        match: ['/kosakata', '/kamus'],
     },
     {
         title: 'Akun',
@@ -100,7 +106,7 @@ export default function StudentLayout({ children }: PropsWithChildren) {
                 aria-label="Navigasi utama"
                 className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
             >
-                <ul className="mx-auto grid max-w-md grid-cols-3">
+                <ul className="mx-auto grid max-w-md grid-cols-4">
                     {navItems.map((item) => {
                         const active = isActive(item.match);
 

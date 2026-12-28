@@ -8,6 +8,7 @@ enum BlockType: string
     case Image = 'image';
     case Video = 'video';
     case Audio = 'audio';
+    case Vocabulary = 'vocabulary';
     case Pdf = 'pdf';
     case Quiz = 'quiz';
 }
