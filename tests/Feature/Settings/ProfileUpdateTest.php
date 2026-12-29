@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Settings;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -138,5 +139,39 @@ class ProfileUpdateTest extends TestCase
             ->assertRedirect(route('profile.edit'));
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_last_admin_cannot_delete_their_account()
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => Role::Admin])->save();
+
+        $this
+            ->actingAs($admin)
+            ->from(route('profile.edit'))
+            ->delete(route('profile.destroy'), [
+                'password' => 'password',
+            ])
+            ->assertSessionHasErrors('password')
+            ->assertRedirect(route('profile.edit'));
+
+        $this->assertAuthenticatedAs($admin);
+        $this->assertModelExists($admin);
+    }
+
+    public function test_admin_can_delete_their_account_when_another_admin_remains()
+    {
+        [$admin, $other] = User::factory()->count(2)->create()
+            ->each(fn (User $user) => $user->forceFill(['role' => Role::Admin])->save());
+
+        $this
+            ->actingAs($admin)
+            ->delete(route('profile.destroy'), [
+                'password' => 'password',
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertModelMissing($admin);
+        $this->assertModelExists($other);
     }
 }

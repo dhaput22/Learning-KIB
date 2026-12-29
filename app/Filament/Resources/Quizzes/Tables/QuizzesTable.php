@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Quizzes\Tables;
 
 use App\Models\Quiz;
+use App\Support\DeletionImpact;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -14,6 +15,7 @@ use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 
 class QuizzesTable
 {
@@ -46,7 +48,9 @@ class QuizzesTable
                     ->numeric(decimalPlaces: 0)
                     ->placeholder('—'),
                 ToggleColumn::make('is_published')
-                    ->label('Terbit'),
+                    ->label('Terbit')
+                    ->disabled(fn (Quiz $record) => ! $record->is_published && ! $record->hasPlacement())
+                    ->tooltip(fn (Quiz $record) => $record->hasPlacement() ? null : 'Pilih lesson atau unit dulu supaya siswa bisa membuka kuis ini.'),
             ])
             ->filters([
                 SelectFilter::make('unit')
@@ -63,7 +67,8 @@ class QuizzesTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalDescription(fn (Collection $records) => DeletionImpact::describe($records)),
                 ]),
             ])
             ->emptyStateHeading('Belum ada kuis');

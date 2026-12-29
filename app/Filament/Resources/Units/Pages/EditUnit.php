@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Units\Pages;
 
 use App\Filament\Resources\Units\UnitResource;
+use App\Models\Unit;
+use App\Support\DeletionImpact;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -13,7 +15,8 @@ class EditUnit extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->modalDescription(fn (Unit $record) => DeletionImpact::describe($record)),
         ];
     }
 }

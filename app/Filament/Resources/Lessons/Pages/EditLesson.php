@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Lessons\Pages;
 
 use App\Filament\Resources\Lessons\LessonResource;
 use App\Models\Lesson;
+use App\Support\DeletionImpact;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
@@ -23,7 +24,8 @@ class EditLesson extends EditRecord
                 ->icon(Heroicon::OutlinedEye)
                 ->color('gray')
                 ->url(fn () => route('learn.lesson', $this->getRecord()), shouldOpenInNewTab: true),
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->modalDescription(fn (Lesson $record) => DeletionImpact::describe($record)),
         ];
     }
 

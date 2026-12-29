@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasOrder;
+use App\Support\LessonFiles;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,18 @@ class Lesson extends Model
     protected function casts(): array
     {
         return ['is_published' => 'boolean'];
+    }
+
+    protected static function booted(): void
+    {
+        // Blok ikut terhapus oleh database, jadi isinya dibaca dulu supaya berkasnya bisa dibersihkan.
+        static::deleting(function (Lesson $lesson): void {
+            $lesson->load('blocks');
+        });
+
+        static::deleted(function (Lesson $lesson): void {
+            LessonFiles::deleteUnused($lesson->blocks);
+        });
     }
 
     /** @param Builder<Lesson> $query */
@@ -55,22 +68,29 @@ class Lesson extends Model
     }
 
     /**
-     * Simpan ulang semua blok sesuai urutan dari Builder.
+     * Simpan ulang semua blok sesuai urutan dari Builder. Blok yang berkas atau isinya tidak berubah
+     * tetap memakai id lama, supaya link PDF yang sudah dibagikan tidak mati setiap lesson disimpan.
      *
      * @param  array<array-key, array{type: string, data?: array<string, mixed>}>  $items
      */
     public function syncBlocks(array $items): void
     {
         $this->getConnection()->transaction(function () use ($items) {
-            $this->blocks()->delete();
+            $old = $this->blocks()->get();
 
             foreach (array_values($items) as $i => $item) {
-                $this->blocks()->create([
-                    'type' => $item['type'],
-                    'content' => $item['data'] ?? [],
-                    'order' => $i + 1,
-                ]);
+                $content = $item['data'] ?? [];
+
+                $key = $old->search(fn (LessonBlock $block) => $block->type->value === $item['type']
+                    && (isset($content['path'])
+                        ? ($block->content['path'] ?? null) === $content['path']
+                        : $block->content == $content));
+
+                $block = $key === false ? $this->blocks()->make() : $old->pull($key);
+                $block->fill(['type' => $item['type'], 'content' => $content, 'order' => $i + 1])->save();
             }
+
+            $this->blocks()->whereKey($old->modelKeys())->delete();
         });
 
         $this->unsetRelation('blocks');

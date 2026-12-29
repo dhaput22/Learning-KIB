@@ -72,7 +72,12 @@ class QuizForm
                                 ->placeholder('Tanpa batas'),
                         ]),
                         Toggle::make('is_published')
-                            ->label('Terbitkan untuk siswa'),
+                            ->label('Terbitkan untuk siswa')
+                            ->rule(fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
+                                if ($value && blank($get('lesson_id')) && blank($get('unit_id'))) {
+                                    $fail('Pilih lesson atau unit dulu. Tanpa itu siswa tidak bisa membuka kuis ini.');
+                                }
+                            }),
                     ]),
             ]);
     }

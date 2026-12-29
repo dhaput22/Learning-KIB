@@ -186,4 +186,69 @@ class StudentLearningTest extends TestCase
         $this->actingAs($guru)->post(route('quiz.submit', $this->quiz()), ['answers' => []])->assertForbidden();
         $this->assertDatabaseCount('quiz_attempts', 0);
     }
+
+    public function test_late_quiz_answers_are_rejected_even_when_the_browser_claims_a_new_start(): void
+    {
+        $quiz = $this->quiz(['time_limit' => 1]);
+        $this->actingAs($this->siswa)->get(route('quiz.show', $quiz))->assertOk();
+
+        $this->travel(2)->minutes();
+
+        $this->post(route('quiz.submit', $quiz), ['answers' => [], 'started_at' => now()->toIso8601String()])
+            ->assertRedirect(route('learn.unit', $this->unit))
+            ->assertInertiaFlash('toast.type', 'error');
+
+        $this->assertSame(0, $quiz->attempts()->count());
+    }
+
+    public function test_timed_quiz_cannot_be_submitted_without_opening_it_first(): void
+    {
+        $quiz = $this->quiz(['time_limit' => 1]);
+
+        $this->actingAs($this->siswa)
+            ->post(route('quiz.submit', $quiz), ['answers' => [], 'started_at' => now()->toIso8601String()]);
+
+        $this->assertSame(0, $quiz->attempts()->count());
+    }
+
+    public function test_automatic_submit_right_after_time_is_up_still_counts(): void
+    {
+        $this->freezeSecond();
+        $quiz = $this->quiz(['time_limit' => 1]);
+        $openedAt = now();
+        $this->actingAs($this->siswa)->get(route('quiz.show', $quiz));
+
+        $this->travel(70)->seconds();
+        $this->post(route('quiz.submit', $quiz), ['answers' => []]);
+
+        $this->assertTrue($quiz->attempts()->sole()->started_at->equalTo($openedAt));
+    }
+
+    public function test_reloading_a_timed_quiz_does_not_restart_the_clock(): void
+    {
+        $this->freezeSecond();
+        $quiz = $this->quiz(['time_limit' => 1]);
+        $this->actingAs($this->siswa)->get(route('quiz.show', $quiz))
+            ->assertInertia(fn (Assert $page) => $page->where('time_left', 60));
+
+        $this->travel(40)->seconds();
+        $this->get(route('quiz.show', $quiz))
+            ->assertInertia(fn (Assert $page) => $page->where('time_left', 20));
+
+        // Setelah waktunya lewat, membuka kuis lagi berarti percobaan baru.
+        $this->travel(40)->seconds();
+        $this->get(route('quiz.show', $quiz))
+            ->assertInertia(fn (Assert $page) => $page->where('time_left', 60));
+    }
+
+    public function test_submitting_a_timed_quiz_ends_that_attempt(): void
+    {
+        $quiz = $this->quiz(['time_limit' => 1]);
+        $this->actingAs($this->siswa)->get(route('quiz.show', $quiz));
+
+        $this->post(route('quiz.submit', $quiz), ['answers' => []]);
+        $this->post(route('quiz.submit', $quiz), ['answers' => []]);
+
+        $this->assertSame(1, $quiz->attempts()->count());
+    }
 }

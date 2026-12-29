@@ -19,6 +19,7 @@ type Props = {
     can_download_key: boolean;
     preview: boolean;
     started_at: string;
+    time_left: number | null;
 };
 
 export default function QuizShow({
@@ -28,6 +29,7 @@ export default function QuizShow({
     can_download_key,
     preview,
     started_at,
+    time_left,
 }: Props) {
     const [index, setIndex] = useState(0);
     const [answers, setAnswers] = useState<Record<number, AnswerValue>>({});
@@ -46,7 +48,7 @@ export default function QuizShow({
         setSubmitting(true);
         router.post(
             submitRoute.url(quiz.id),
-            { answers, started_at },
+            { answers },
             {
                 onFinish: () => {
                     submittedRef.current = false;
@@ -54,9 +56,13 @@ export default function QuizShow({
                 },
             },
         );
-    }, [answers, preview, quiz.id, started_at]);
+    }, [answers, preview, quiz.id]);
 
-    const remaining = useCountdown(quiz.time_limit, started_at, submit);
+    const remaining = useCountdown(
+        `${quiz.id}|${started_at}`,
+        time_left,
+        submit,
+    );
 
     const confirmSubmit = () => {
         const left = questions.length - answeredCount;
@@ -206,15 +212,25 @@ function formatTime(seconds: number): string {
     return `${m}:${String(s).padStart(2, '0')}`;
 }
 
+// Batas akhir per percobaan, menurut jam perangkat ini. Disimpan di luar komponen supaya
+// tombol Kembali di browser (props lama dari riwayat) tidak mengulang hitungan waktu.
+const deadlines = new Map<string, number>();
+
+function deadlineFor(attempt: string, secondsLeft: number): number {
+    const deadline = deadlines.get(attempt) ?? Date.now() + secondsLeft * 1000;
+    deadlines.set(attempt, deadline);
+    return deadline;
+}
+
 /** Hitung mundur; kirim otomatis saat waktu habis. */
 function useCountdown(
-    minutes: number | null,
-    startedAt: string,
+    attempt: string,
+    secondsLeft: number | null,
     onExpire: () => void,
 ): number | null {
-    const deadline = minutes
-        ? new Date(startedAt).getTime() + minutes * 60_000
-        : null;
+    const [deadline] = useState(() =>
+        secondsLeft === null ? null : deadlineFor(attempt, secondsLeft),
+    );
     const [remaining, setRemaining] = useState<number | null>(() =>
         deadline
             ? Math.max(0, Math.round((deadline - Date.now()) / 1000))

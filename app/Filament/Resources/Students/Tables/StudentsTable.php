@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\Students\Tables;
 
+use App\Support\DeletionImpact;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 
 class StudentsTable
 {
@@ -63,7 +65,8 @@ class StudentsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalDescription(fn (Collection $records) => DeletionImpact::describe($records)),
                 ]),
             ])
             ->emptyStateHeading('Belum ada siswa');

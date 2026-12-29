@@ -18,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
@@ -48,9 +49,12 @@ class StaffResource extends Resource
         return (bool) auth()->user()?->isAdmin();
     }
 
-    public static function canDelete(Model $record): bool
+    /** Akun sendiri tidak boleh dihapus, jadi selalu tersisa minimal satu admin. */
+    public static function getDeleteAuthorizationResponse(Model $record): Response
     {
-        return static::canAccess() && ! $record->is(auth()->user());
+        return static::canAccess() && ! $record->is(auth()->user())
+            ? Response::allow()
+            : Response::deny();
     }
 
     /** @return Builder<User> */

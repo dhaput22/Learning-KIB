@@ -15,6 +15,14 @@ class Unit extends Model
 
     protected string $orderScope = 'level_id';
 
+    protected static function booted(): void
+    {
+        // Lewat model, bukan cascade database, supaya berkas tiap lesson ikut dibersihkan.
+        static::deleting(function (Unit $unit): void {
+            $unit->lessons()->get()->each->delete();
+        });
+    }
+
     /** @return BelongsTo<Level, $this> */
     public function level(): BelongsTo
     {

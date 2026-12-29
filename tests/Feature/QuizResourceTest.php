@@ -7,8 +7,10 @@ use App\Enums\Role;
 use App\Filament\Resources\Quizzes\Pages\CreateQuiz;
 use App\Filament\Resources\Quizzes\Pages\EditQuiz;
 use App\Filament\Resources\Quizzes\Pages\ListQuizzes;
+use App\Models\Level;
 use App\Models\Question;
 use App\Models\Quiz;
+use App\Models\Unit;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -114,5 +116,48 @@ class QuizResourceTest extends TestCase
         $quiz = Quiz::create(['title' => 'Listed', 'passing_score' => 70]);
 
         Livewire::test(ListQuizzes::class)->assertCanSeeTableRecords([$quiz]);
+    }
+
+    public function test_quiz_without_lesson_or_unit_can_only_be_saved_as_draft(): void
+    {
+        $form = [
+            'title' => 'Orphan',
+            'passing_score' => 70,
+            'questions' => [
+                'a' => ['type' => 'true_false', 'prompt' => 'Yes?', 'tf_answer' => '1'],
+            ],
+        ];
+
+        Livewire::test(CreateQuiz::class)
+            ->fillForm([...$form, 'is_published' => true])
+            ->call('create')
+            ->assertHasFormErrors(['is_published']);
+        $this->assertDatabaseCount('quizzes', 0);
+
+        Livewire::test(CreateQuiz::class)
+            ->fillForm([...$form, 'is_published' => false])
+            ->call('create')
+            ->assertHasNoFormErrors();
+        $this->assertDatabaseCount('quizzes', 1);
+    }
+
+    public function test_quiz_without_lesson_or_unit_cannot_be_published_from_the_list(): void
+    {
+        $orphan = Quiz::create(['title' => 'Orphan', 'passing_score' => 70]);
+        $placed = Quiz::create(['title' => 'Placed', 'passing_score' => 70, 'unit_id' => $this->unit()->id]);
+
+        Livewire::test(ListQuizzes::class)
+            ->call('updateTableColumnState', 'is_published', (string) $orphan->id, true)
+            ->call('updateTableColumnState', 'is_published', (string) $placed->id, true);
+
+        $this->assertFalse($orphan->fresh()->is_published);
+        $this->assertTrue($placed->fresh()->is_published);
+    }
+
+    private function unit(): Unit
+    {
+        $level = Level::create(['name' => 'Beginner', 'slug' => 'beginner']);
+
+        return Unit::create(['level_id' => $level->id, 'title' => 'Greetings']);
     }
 }

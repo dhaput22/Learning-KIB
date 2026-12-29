@@ -6,6 +6,8 @@ use App\Enums\BlockType;
 use App\Models\Quiz;
 use App\Models\Unit;
 use App\Support\ImageOptimizer;
+use App\Support\LessonContent;
+use Closure;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
@@ -116,8 +118,11 @@ class LessonForm
                             ->url()
                             ->placeholder('https://www.youtube.com/watch?v=...')
                             ->helperText('YouTube (unlisted) atau Bunny Stream. Video tidak diunggah ke server.')
-                            ->rule('regex:/^https:\/\/(www\.)?(youtube\.com|youtu\.be|iframe\.mediadelivery\.net|player\.mediadelivery\.net)\//i')
-                            ->validationMessages(['regex' => 'Gunakan link YouTube atau Bunny Stream.'])
+                            ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                                if (LessonContent::embedUrl((string) $value) === null) {
+                                    $fail('Gunakan link satu video dari YouTube atau Bunny Stream, bukan playlist atau channel.');
+                                }
+                            })
                             ->required(),
                         TextInput::make('caption')
                             ->label('Keterangan (opsional)'),

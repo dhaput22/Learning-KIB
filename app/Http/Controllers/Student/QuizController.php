@@ -7,24 +7,32 @@ use App\Http\Controllers\Controller;
 use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
+use App\Models\User;
 use App\Support\LessonContent;
 use App\Support\QuizGrader;
 use App\Support\StudentAccess;
 use App\Support\StudentProgress;
+use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class QuizController extends Controller
 {
+    /** Toleransi supaya kiriman otomatis saat waktu habis tetap diterima di jaringan lambat. */
+    private const GRACE_SECONDS = 30;
+
     public function show(Request $request, Quiz $quiz): Response
     {
         $user = $request->user();
         $quiz->load('lesson.unit', 'unit');
         abort_unless(StudentAccess::canViewQuiz($user, $quiz), 404);
+
+        $startedAt = $this->start($user, $quiz);
 
         return Inertia::render('quiz/show', [
             'quiz' => [
@@ -40,7 +48,9 @@ class QuizController extends Controller
             ])->values(),
             'can_download_key' => StudentAccess::canSeeAnswerKey($user, $quiz),
             'preview' => StudentAccess::isStaff($user),
-            'started_at' => now()->toIso8601String(),
+            'started_at' => $startedAt->toIso8601String(),
+            // Sisa waktu dihitung server, jadi jam HP yang meleset tidak berpengaruh.
+            'time_left' => $quiz->time_limit ? $this->secondsLeft($quiz, $startedAt) : null,
         ]);
     }
 
@@ -53,19 +63,28 @@ class QuizController extends Controller
 
         $validated = $request->validate([
             'answers' => ['present', 'array'],
-            'started_at' => ['nullable', 'date'],
         ]);
+
+        $startedAt = $this->startedAt($user, $quiz);
+
+        if ($quiz->time_limit && $startedAt === null) {
+            Inertia::flash('toast', [
+                'type' => 'error',
+                'message' => 'Waktu kuis sudah habis, jadi jawaban tidak disimpan. Buka kuis lagi untuk mencoba ulang.',
+            ]);
+
+            return redirect()->to($this->backLink($quiz)['href']);
+        }
 
         $questions = $quiz->questions()->get();
         $answers = $validated['answers'];
-        $startedAt = isset($validated['started_at']) ? Carbon::parse($validated['started_at']) : now();
 
         $attempt = DB::transaction(function () use ($quiz, $user, $questions, $answers, $startedAt) {
             $attempt = QuizAttempt::create([
                 'quiz_id' => $quiz->id,
                 'user_id' => $user->id,
                 'score' => QuizGrader::score($questions, $answers),
-                'started_at' => $startedAt->min(now()),
+                'started_at' => $startedAt ?? now(),
                 'finished_at' => now(),
             ]);
 
@@ -80,6 +99,8 @@ class QuizController extends Controller
 
             return $attempt;
         });
+
+        Cache::forget($this->startKey($user, $quiz));
 
         return redirect()->route('quiz.result', [$quiz, $attempt]);
     }
@@ -118,6 +139,42 @@ class QuizController extends Controller
                 'explanation' => $q->explanation,
             ])->values(),
         ]);
+    }
+
+    /**
+     * Catat waktu mulai di server. Memuat ulang halaman tidak mengulang hitungan waktu.
+     * Catatan ini hilang sendiri setelah batas waktu lewat, sehingga kiriman terlambat ditolak.
+     */
+    private function start(User $user, Quiz $quiz): CarbonInterface
+    {
+        $running = $quiz->time_limit ? $this->startedAt($user, $quiz) : null;
+
+        if ($running !== null && $this->secondsLeft($quiz, $running) > 0) {
+            return $running;
+        }
+
+        $now = now();
+        $ttl = $quiz->time_limit ? $quiz->time_limit * 60 + self::GRACE_SECONDS : 86400;
+        Cache::put($this->startKey($user, $quiz), $now->getTimestamp(), $ttl);
+
+        return $now;
+    }
+
+    private function startedAt(User $user, Quiz $quiz): ?CarbonInterface
+    {
+        $timestamp = Cache::get($this->startKey($user, $quiz));
+
+        return $timestamp === null ? null : Date::createFromTimestamp((int) $timestamp, config('app.timezone'));
+    }
+
+    private function secondsLeft(Quiz $quiz, CarbonInterface $startedAt): int
+    {
+        return max(0, $startedAt->getTimestamp() + $quiz->time_limit * 60 - now()->getTimestamp());
+    }
+
+    private function startKey(User $user, Quiz $quiz): string
+    {
+        return "quiz-start:{$user->id}:{$quiz->id}";
     }
 
     /**

@@ -15,6 +15,7 @@ use App\Models\Level;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\User;
+use Filament\Actions\DeleteAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -168,5 +169,20 @@ class StudentsAndClassroomsTest extends TestCase
             ->call('save');
 
         $this->assertSame(Role::Admin, $admin->fresh()->role);
+    }
+
+    public function test_admin_cannot_delete_own_account_from_panel(): void
+    {
+        $this->actingAs($admin = $this->user(Role::Admin));
+        $guru = $this->user(Role::Guru);
+
+        Livewire::test(EditStaff::class, ['record' => $admin->getRouteKey()])
+            ->assertActionHidden(DeleteAction::class);
+
+        Livewire::test(EditStaff::class, ['record' => $guru->getRouteKey()])
+            ->callAction(DeleteAction::class);
+
+        $this->assertModelExists($admin);
+        $this->assertModelMissing($guru);
     }
 }

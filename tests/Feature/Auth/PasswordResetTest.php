@@ -92,4 +92,28 @@ class PasswordResetTest extends TestCase
 
         $response->assertSessionHasErrors('email');
     }
+
+    public function test_reset_link_answer_does_not_reveal_whether_the_email_is_registered()
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        $registered = $this->from('/forgot-password')->post(route('password.email'), ['email' => $user->email]);
+        $registered->assertRedirect('/forgot-password')->assertSessionHasNoErrors();
+        $status = session('status');
+        $this->assertNotEmpty($status);
+
+        // Email yang tidak dikenal, lalu permintaan kedua yang terlalu cepat untuk email yang terdaftar.
+        foreach (['tidak-ada@example.com', $user->email] as $email) {
+            $this->flushSession();
+
+            $this->from('/forgot-password')->post(route('password.email'), ['email' => $email])
+                ->assertRedirect('/forgot-password')
+                ->assertSessionHasNoErrors()
+                ->assertSessionHas('status', $status);
+        }
+
+        Notification::assertSentToTimes($user, ResetPassword::class, 1);
+    }
 }

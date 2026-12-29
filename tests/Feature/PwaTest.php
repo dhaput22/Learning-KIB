@@ -33,4 +33,12 @@ class PwaTest extends TestCase
             $this->get('/manifest.webmanifest')->assertOk()->assertHeader('Content-Type', 'application/manifest+json');
         }
     }
+
+    public function test_pwa_files_do_not_start_a_session(): void
+    {
+        // Service worker menyimpan file ini di cache bersama, jadi cookie sesi tidak boleh ikut terbawa.
+        foreach (['/offline', '/sw.js', '/manifest.webmanifest'] as $path) {
+            $this->assertSame([], $this->get($path)->headers->getCookies(), $path);
+        }
+    }
 }

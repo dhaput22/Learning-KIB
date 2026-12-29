@@ -4,6 +4,8 @@ namespace App\Filament\Resources\Quizzes\Pages;
 
 use App\Filament\Resources\Quizzes\QuizResource;
 use App\Filament\Resources\Quizzes\Tables\QuizzesTable;
+use App\Models\Quiz;
+use App\Support\DeletionImpact;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -15,7 +17,8 @@ class EditQuiz extends EditRecord
     {
         return [
             QuizzesTable::downloadActions(),
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->modalDescription(fn (Quiz $record) => DeletionImpact::describe($record)),
         ];
     }
 }

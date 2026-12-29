@@ -148,4 +148,25 @@ class LessonBuilderTest extends TestCase
         $this->assertCount(1, $lesson->blocks);
         $this->assertSame('<p>Two</p>', $lesson->blocks[0]->content['body']);
     }
+
+    public function test_video_block_rejects_youtube_links_that_cannot_be_embedded(): void
+    {
+        foreach ([
+            'https://www.youtube.com/playlist?list=PL1234567890',
+            'https://www.youtube.com/@channel',
+        ] as $url) {
+            Livewire::test(CreateLesson::class)
+                ->fillForm([
+                    'unit_id' => $this->unit->id,
+                    'title' => 'Playlist',
+                    'content_blocks' => [
+                        'a' => ['type' => 'video', 'data' => ['url' => $url]],
+                    ],
+                ])
+                ->call('create')
+                ->assertHasFormErrors(['content_blocks.a.data.url']);
+        }
+
+        $this->assertDatabaseCount('lessons', 0);
+    }
 }

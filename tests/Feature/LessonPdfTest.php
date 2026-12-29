@@ -125,4 +125,40 @@ class LessonPdfTest extends TestCase
         $this->assertFalse(Storage::disk('public')->exists('lessons/pdf/abc123.pdf'));
         $this->assertTrue(Storage::disk('local')->exists('lessons/pdf/abc123.pdf'));
     }
+
+    public function test_pdf_link_keeps_working_after_the_lesson_is_edited(): void
+    {
+        $url = route('learn.pdf', [$this->lesson, $this->block]);
+
+        $this->lesson->syncBlocks([
+            ['type' => 'text', 'data' => ['body' => '<p>Intro</p>']],
+            ['type' => 'pdf', 'data' => ['path' => 'lessons/pdf/abc123.pdf', 'original_name' => 'Materi Greetings.pdf', 'title' => 'Judul baru']],
+        ]);
+
+        $this->actingAs($this->siswa)->get($url)
+            ->assertOk()
+            ->assertHeader('Content-Disposition', 'inline; filename="judul-baru.pdf"');
+        $this->assertSame(['text', 'pdf'], $this->lesson->blocks()->get()->map(fn (LessonBlock $b) => $b->type->value)->all());
+    }
+
+    public function test_replaced_pdf_gets_a_new_link_so_browsers_do_not_show_the_cached_file(): void
+    {
+        Storage::disk('local')->put('lessons/pdf/new456.pdf', "%PDF-1.4\n%new\n");
+
+        $this->lesson->syncBlocks([
+            ['type' => 'pdf', 'data' => ['path' => 'lessons/pdf/new456.pdf', 'original_name' => 'Baru.pdf', 'title' => null]],
+        ]);
+
+        $this->assertNotSame($this->block->id, $this->lesson->blocks()->sole()->id);
+    }
+
+    public function test_duplicated_pdf_blocks_are_both_kept(): void
+    {
+        $pdf = ['type' => 'pdf', 'data' => ['path' => 'lessons/pdf/abc123.pdf', 'original_name' => 'Materi Greetings.pdf', 'title' => null]];
+
+        $this->lesson->syncBlocks([$pdf, $pdf]);
+
+        $this->assertSame(2, $this->lesson->blocks()->count());
+        $this->assertModelExists($this->block);
+    }
 }

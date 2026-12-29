@@ -21,6 +21,12 @@ class Quiz extends Model
         return ['is_published' => 'boolean'];
     }
 
+    /** Siswa hanya bisa membuka kuis yang terpasang di lesson atau unit. */
+    public function hasPlacement(): bool
+    {
+        return $this->lesson_id !== null || $this->unit_id !== null;
+    }
+
     /** @return BelongsTo<Lesson, $this> */
     public function lesson(): BelongsTo
     {

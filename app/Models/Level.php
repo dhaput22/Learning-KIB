@@ -25,6 +25,11 @@ class Level extends Model
                 $level->slug = static::uniqueSlug((string) $level->name);
             }
         });
+
+        // Lewat model, bukan cascade database, supaya berkas tiap lesson ikut dibersihkan.
+        static::deleting(function (Level $level): void {
+            $level->units()->get()->each->delete();
+        });
     }
 
     public static function uniqueSlug(string $name): string

@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\Levels\Tables;
 
+use App\Support\DeletionImpact;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 
 class LevelsTable
 {
@@ -38,7 +40,8 @@ class LevelsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalDescription(fn (Collection $records) => DeletionImpact::describe($records)),
                 ]),
             ])
             ->emptyStateHeading('Belum ada level')

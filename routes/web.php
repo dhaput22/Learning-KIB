@@ -40,8 +40,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 require __DIR__.'/settings.php';
 
 // ---------- PWA ----------
-Route::view('offline', 'offline')->name('offline');
+// Tanpa sesi: isinya sama untuk semua orang dan disimpan di cache, jadi tidak boleh membawa cookie.
+Route::withoutMiddleware('web')->group(function () {
+    Route::view('offline', 'offline')->name('offline');
 
-// sw.js & manifest dibangun ke public/build; disajikan dari root supaya scope service worker "/".
-Route::get('sw.js', [PwaController::class, 'serviceWorker'])->name('pwa.sw');
-Route::get('manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+    // sw.js & manifest dibangun ke public/build; disajikan dari root supaya scope service worker "/".
+    Route::get('sw.js', [PwaController::class, 'serviceWorker'])->name('pwa.sw');
+    Route::get('manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+});

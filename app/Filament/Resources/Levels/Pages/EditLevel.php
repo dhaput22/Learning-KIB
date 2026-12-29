@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Levels\Pages;
 
 use App\Filament\Resources\Levels\LevelResource;
+use App\Models\Level;
+use App\Support\DeletionImpact;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -13,7 +15,8 @@ class EditLevel extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->modalDescription(fn (Level $record) => DeletionImpact::describe($record)),
         ];
     }
 }
